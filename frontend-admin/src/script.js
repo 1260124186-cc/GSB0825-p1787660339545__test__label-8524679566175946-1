@@ -74,6 +74,8 @@ async function handleFile(file) {
 
         // 如果原图已经小于 50KB，则不做处理（或仅转为Blob以便统一处理逻辑，此处选择直接复制）
         if (file.size <= MAX_FILE_SIZE) {
+            // 即使不压缩，也要先尝试解码，防止损坏/伪装的图片直接进入结果区
+            await loadImage(file);
             compressedBlob = file;
             // 注意：如果用户上传的是PNG且小于50KB，我们保留原格式。
             // 如果必须严格控制输出为JPG，可以在这里强制转换，但通常“不压缩”体验更好。
@@ -86,8 +88,8 @@ async function handleFile(file) {
 
     } catch (error) {
         console.error(error);
-        showError('图片处理失败，请重试');
         resetUI();
+        showError('图片处理失败，请重试');
     } finally {
         showLoading(false);
     }

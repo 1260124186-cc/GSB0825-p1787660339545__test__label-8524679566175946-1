@@ -3,3 +3,6 @@ dist
 .DS_Store
 .env
 docker-compose.override.yml
+frontend-admin/playwright-report
+frontend-admin/test-results
+frontend-admin/tests/fixtures
