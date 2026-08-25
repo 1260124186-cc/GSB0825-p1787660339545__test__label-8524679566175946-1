@@ -86,8 +86,8 @@ async function handleFile(file) {
 
     } catch (error) {
         console.error(error);
-        showError('图片处理失败，请重试');
         resetUI();
+        showError('图片处理失败，请重试');
     } finally {
         showLoading(false);
     }
