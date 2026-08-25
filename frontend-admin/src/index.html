@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>智能图片极限压缩工具 (50KB限制)</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🖼️</text></svg>">
+</head>
+<body>
+
+    <div class="app-container">
+        <header>
+            <h1>⚡ 智能图片压缩</h1>
+            <p>自动将图片压缩至 <strong>50KB</strong> 以下，保持最佳视觉质量</p>
+        </header>
+
+        <main>
+            <!-- 上传区域 -->
+            <div class="upload-area" id="dropZone">
+                <input type="file" id="fileInput" accept="image/png, image/jpeg, image/jpg" hidden>
+                <div class="upload-icon">📂</div>
+                <h3>点击或拖拽图片到此处</h3>
+                <p class="sub-text">支持 JPG, PNG 格式</p>
+            </div>
+
+            <!-- 错误提示 -->
+            <div id="errorToast" class="toast hidden"></div>
+
+            <!-- 处理中状态 -->
+            <div id="loading" class="loading hidden">
+                <div class="spinner"></div>
+                <p>正在智能压缩中...</p>
+            </div>
+
+            <!-- 结果预览区域 -->
+            <div id="resultArea" class="result-area hidden">
+                <div class="preview-container">
+                    <!-- 原始图片卡片 -->
+                    <div class="card original-card">
+                        <div class="card-header">
+                            <span class="badge gray">原始图片</span>
+                            <span id="originalSize" class="size-text">0 KB</span>
+                        </div>
+                        <div class="img-wrapper">
+                            <img id="originalImg" alt="原始预览">
+                        </div>
+                        <div class="file-info" id="originalInfo">-</div>
+                    </div>
+
+                    <!-- 压缩后图片卡片 -->
+                    <div class="card compressed-card">
+                        <div class="card-header">
+                            <span class="badge green">压缩后</span>
+                            <span id="compressedSize" class="size-text">0 KB</span>
+                        </div>
+                        <div class="img-wrapper">
+                            <img id="compressedImg" alt="压缩预览">
+                        </div>
+                        <div class="file-info">
+                            <span id="compressedInfo">-</span>
+                            <span id="compressionRate" class="rate-badge">-0%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 操作按钮 -->
+                <div class="actions">
+                    <button id="reUploadBtn" class="btn secondary">重新上传</button>
+                    <a id="downloadBtn" class="btn primary" download="compressed.jpg">
+                        下载压缩图片 ⬇️
+                    </a>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>隐私安全：所有处理均在浏览器本地完成，图片不会上传至服务器。</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

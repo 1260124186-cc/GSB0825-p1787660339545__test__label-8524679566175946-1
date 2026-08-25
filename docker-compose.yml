@@ -1,0 +1,18 @@
+services:
+  web:
+    # 既可以从当前目录构建，也可以指定镜像名
+    build: ./frontend-admin
+    image: smart-img-compressor:latest
+    container_name: img-compressor
+    restart: always
+    ports:
+      - "8081:80"
+    # 生产环境配置优化
+    environment:
+      - NGINX_PORT=80
+    # 资源限制示例 (可选)
+    deploy:
+      resources:
+        limits:
+          cpus: '0.50'
+          memory: 128M
