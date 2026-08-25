@@ -7,7 +7,10 @@
     "build": "mkdir -p dist && npm run build:html && npm run build:css && npm run build:js && cp -r assets dist/ 2>/dev/null || true",
     "build:html": "html-minifier-terser --collapse-whitespace --remove-comments --minify-css true --minify-js true -o dist/index.html src/index.html",
     "build:css": "cleancss -o dist/style.css src/style.css",
-    "build:js": "uglifyjs src/script.js -c -m -o dist/script.js"
+    "build:js": "uglifyjs src/script.js -c -m -o dist/script.js",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage"
   },
   "keywords": [
     "image",
@@ -17,8 +20,11 @@
   "author": "",
   "license": "ISC",
   "devDependencies": {
+    "@vitest/coverage-v8": "^1.6.1",
     "clean-css-cli": "^5.6.3",
     "html-minifier-terser": "^7.2.0",
-    "uglify-js": "^3.17.4"
+    "jsdom": "^24.1.3",
+    "uglify-js": "^3.17.4",
+    "vitest": "^1.6.1"
   }
 }

@@ -1,30 +1,30 @@
-// 配置常量
-const MAX_FILE_SIZE = 50 * 1024; // 目标大小 50KB
+const MAX_FILE_SIZE = 50 * 1024;
 const ALLOWED_TYPES = ['image/jpeg', 'image/jpg', 'image/png'];
 
-// DOM 元素引用
-const elements = {
-    dropZone: document.getElementById('dropZone'),
-    fileInput: document.getElementById('fileInput'),
-    resultArea: document.getElementById('resultArea'),
-    loading: document.getElementById('loading'),
-    errorToast: document.getElementById('errorToast'),
-    reUploadBtn: document.getElementById('reUploadBtn'),
-    downloadBtn: document.getElementById('downloadBtn'),
-    // 原始图片元素
-    originalImg: document.getElementById('originalImg'),
-    originalSize: document.getElementById('originalSize'),
-    originalInfo: document.getElementById('originalInfo'),
-    // 压缩图片元素
-    compressedImg: document.getElementById('compressedImg'),
-    compressedSize: document.getElementById('compressedSize'),
-    compressedInfo: document.getElementById('compressedInfo'),
-    compressionRate: document.getElementById('compressionRate'),
-};
+const elements = {};
 
-// 初始化事件监听
+function cacheElements() {
+    elements.dropZone = document.getElementById('dropZone');
+    elements.fileInput = document.getElementById('fileInput');
+    elements.resultArea = document.getElementById('resultArea');
+    elements.loading = document.getElementById('loading');
+    elements.errorToast = document.getElementById('errorToast');
+    elements.reUploadBtn = document.getElementById('reUploadBtn');
+    elements.downloadBtn = document.getElementById('downloadBtn');
+    elements.originalImg = document.getElementById('originalImg');
+    elements.originalSize = document.getElementById('originalSize');
+    elements.originalInfo = document.getElementById('originalInfo');
+    elements.compressedImg = document.getElementById('compressedImg');
+    elements.compressedSize = document.getElementById('compressedSize');
+    elements.compressedInfo = document.getElementById('compressedInfo');
+    elements.compressionRate = document.getElementById('compressionRate');
+}
+
 function init() {
-    // 点击上传
+    cacheElements();
+
+    if (!elements.dropZone) return;
+
     elements.dropZone.addEventListener('click', () => elements.fileInput.click());
 
     // 文件选择变更
@@ -86,8 +86,8 @@ async function handleFile(file) {
 
     } catch (error) {
         console.error(error);
-        showError('图片处理失败，请重试');
         resetUI();
+        showError('图片处理失败，请重试');
     } finally {
         showLoading(false);
     }
@@ -249,5 +249,31 @@ function formatSize(bytes) {
     return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
 }
 
-// 启动
-init();
+if (typeof document !== 'undefined') {
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+    } else {
+        init();
+    }
+}
+
+if (typeof module !== 'undefined' && module.exports) {
+    module.exports = {
+        MAX_FILE_SIZE,
+        ALLOWED_TYPES,
+        elements,
+        cacheElements,
+        init,
+        handleFile,
+        compressImageToTargetSize,
+        loadImage,
+        getCanvasBlob,
+        displayOriginal,
+        displayCompressed,
+        resetUI,
+        showLoading,
+        showError,
+        hideError,
+        formatSize
+    };
+}
