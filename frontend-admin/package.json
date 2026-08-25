@@ -3,11 +3,14 @@
   "version": "1.0.0",
   "description": "Smart Image Compressor with 50KB limit",
   "main": "index.html",
+  "type": "module",
   "scripts": {
     "build": "mkdir -p dist && npm run build:html && npm run build:css && npm run build:js && cp -r assets dist/ 2>/dev/null || true",
     "build:html": "html-minifier-terser --collapse-whitespace --remove-comments --minify-css true --minify-js true -o dist/index.html src/index.html",
     "build:css": "cleancss -o dist/style.css src/style.css",
-    "build:js": "uglifyjs src/script.js -c -m -o dist/script.js"
+    "build:js": "uglifyjs src/script.js -c -m -o dist/script.js",
+    "test": "playwright test",
+    "test:ui": "playwright test --ui"
   },
   "keywords": [
     "image",
@@ -17,6 +20,7 @@
   "author": "",
   "license": "ISC",
   "devDependencies": {
+    "@playwright/test": "^1.62.1",
     "clean-css-cli": "^5.6.3",
     "html-minifier-terser": "^7.2.0",
     "uglify-js": "^3.17.4"
